@@ -1,0 +1,24 @@
+# dependencies & build output
+node_modules
+dist
+.vercel
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea
+.vscode
+*.swp
+*.log
+
+# local tooling output
+.taste-skill
+.shots
+__pycache__
+*.tsbuildinfo

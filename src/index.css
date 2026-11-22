@@ -1,0 +1,97 @@
+﻿@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-2: #f1f5f9;
+  --color-ink: #0a0f1c;
+  --color-ink-2: #475569;
+  --color-muted: #64748b;
+  --color-navy: #0b1f3a;
+  --color-navy-hover: #16325b;
+  --color-navy-soft: #eef2f7;
+  --color-emerald: #15803d;
+  --color-line: #e2e8f0;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas font-sans text-base leading-[1.6] text-ink antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(11 31 58 / 0.18);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+  }
+  h3 {
+    letter-spacing: -0.015em;
+  }
+}
+
+.eyebrow {
+  @apply text-[12px] font-semibold uppercase tracking-[0.14em] text-navy;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-[1200px] px-6 md:px-8;
+}
+
+.section {
+  @apply py-24 md:py-32;
+}
+
+.num {
+  @apply font-mono;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+dialog::backdrop {
+  background: rgb(11 31 58 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
